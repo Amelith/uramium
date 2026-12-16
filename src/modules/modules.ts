@@ -1,5 +1,6 @@
 import compareHash from './compareHash/main.ts';
 import findEnvVar from './findEnvVar/main.ts';
+// import searchFiles from './searchFiles/main.ts';
 import writeYTDLPArchive from './writeYTDLPArchive/main.ts';
 
 export type ModuleKey = keyof typeof modules;
@@ -10,6 +11,7 @@ const modules = {
   compareHash,
   findEnvVar,
   writeYTDLPArchive,
+  // searchFiles,
 } as const;
 
 export function listModules(): ModuleKey[] {

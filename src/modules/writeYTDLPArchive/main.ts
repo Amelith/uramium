@@ -6,8 +6,10 @@ import { attempt, defineModule } from '@utils/util.ts';
 
 export default defineModule({
   fullName: 'Write yt-dlp Archive file',
-  description: 'Write the archive file used by yt-dlp, based on the existing files in the directory',
-  examples: ['writeYTDLPArchive ./Music', 'writeYTDLPArchive ./Music .archive'],
+  description:
+    'Write the archive file used by yt-dlp, based on the existing files in the directory.\n'
+    + 'Only works for files that follow the yt-dlp format: "title [id].ext"',
+  examples: ['writeYTDLPArchive ~/Music', 'writeYTDLPArchive ~/Music --archive-file-name .archive'],
   arguments: {
     'directory': {
       description: 'Directory which the files are in. Defaults to working directory',

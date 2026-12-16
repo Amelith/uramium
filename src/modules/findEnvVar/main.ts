@@ -14,7 +14,7 @@ export default defineModule({
       required: true,
     },
     'flags': {
-      description: 'Regular expression flags to use',
+      description: 'Regular expression flags to use. Defaults to case case insensitive',
       type: 'string',
       shortForm: 'f',
       defaultValue: 'i',

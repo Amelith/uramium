@@ -10,12 +10,19 @@ interface TypeMap {
   integer: number;
   float: number;
   boolean: boolean;
+  flag: boolean;
 }
 
 export type ArgumentConfig<T extends ArgumentType, Nullable extends boolean> = {
   description: string;
   // save type as string for parsing but also as a generic for typed 'default' property
-  type: T extends string ? 'string' : T extends number ? 'integer' | 'float' : T extends boolean ? 'boolean' : never;
+  type: T extends string
+    ? 'string'
+    : T extends number
+      ? 'integer' | 'float'
+      : T extends boolean
+        ? 'boolean' | 'flag'
+        : never;
   // if nullable and not required, the default property can be set to null
   nullable?: Nullable | undefined; // default depends on required - if required, by default non-nullable
   positional?: boolean | undefined; // default false
